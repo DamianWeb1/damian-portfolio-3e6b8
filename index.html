@@ -1728,7 +1728,13 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
    and re-anchors away from the pointer (but freezes if the pointer is
    right on it, so it can be tapped). Tap/click: drops fast with gravity
    and a bounce, then climbs back. Pauses off-screen / tab hidden;
-   reduced motion gets a static hanging spider. */
+   reduced motion gets a static hanging spider.
+   Animation 14, idle wave: left alone in its swing sway for ~6-8s, it
+   lifts one front leg (alternating sides) and waves it a few times,
+   then settles back into the sway. The countdown and the wave itself
+   run inside the same tick, so off-screen / hidden pauses both; any
+   interaction (pointer move/down, wheel, tap, scurry) settles the leg
+   and restarts the idle countdown. */
 (function(){
   var hero=document.querySelector(".hero"),btn=document.getElementById("heroSpider"),
       thread=document.getElementById("heroThread"),anchor=document.getElementById("heroAnchor");
@@ -1752,7 +1758,11 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
       targetL=maxL-6,axTarget=ax,speedMul=1,activity=.5,wiggle=0,
       dropV=0,dropTarget=introDrop?maxL-4:0,
       preDropL=0,bounces=0,afterSwing="climb",
-      pointer=null,lastScurry=-1e9,now=0;
+      pointer=null,lastScurry=-1e9,now=0,
+      /* idle wave: waveIn counts down to the next wave, waveT<0 = not
+         waving. waveLeg is a front leg (0 = left, 4 = right). */
+      waveIn=rand(6,8),waveT=-1,waveDur=1.8,waveLeg=4,waveSpeed=1,
+      waveAngle=0,waveEnv=0;
   function minL(){return maxL-30;}
   function hangL(){return rand(maxL-22,maxL);}
   function pickAnchor(awayFromX){
@@ -1771,10 +1781,13 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
        its end at ax + L*sin(theta), exactly where the spider hangs. */
     thread.style.transform="translate("+ax+"px,0) rotate("+(-theta*57.2958)+"deg) scaleY("+(L/100)+")";
     if(anchor)anchor.style.transform="translate("+ax+"px,0)";
-    btn.style.transform="translate("+(x-size/2)+"px,"+(y-size*.31)+"px) rotate("+(-theta*57.2958+Math.sin(wiggle*.5)*activity*2.2)+"deg)";
+    /* a whisper of counter-tilt toward the raised leg while waving */
+    btn.style.transform="translate("+(x-size/2)+"px,"+(y-size*.31)+"px) rotate("+(-theta*57.2958+Math.sin(wiggle*.5)*activity*2.2-waveEnv*legs[waveLeg].s*1.6)+"deg)";
     var amp=1.6+activity*8,splay=phase==="drop"?7:0,i,a;
     for(i=0;i<legs.length;i++){
       a=Math.sin(wiggle+i*1.7)*amp*(i%2?1:-1)+legs[i].s*splay;
+      /* the waving leg mostly drops its wiggle so the wave reads clean */
+      if(i===waveLeg)a=a*.25+waveAngle;
       legs[i].el.setAttribute("transform","rotate("+a.toFixed(2)+" "+legs[i].hx+" "+legs[i].hy+")");
     }
     return{x:x,y:y};
@@ -1785,13 +1798,23 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
     return;
   }
   function setPhase(p,dur){phase=p;phaseT=0;phaseDur=dur||3;}
+  function sstep(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);}
+  /* Any interaction: settle a wave in progress (fast-forward its
+     fade-out so the leg never snaps) and restart the idle countdown,
+     so the next wave only comes after ~6-8s left alone again. */
+  function noteInteraction(){
+    if(waveT>=0)waveSpeed=3.2;
+    waveIn=rand(6,8);
+  }
   function startScurry(px){
+    noteInteraction();
     lastScurry=now;speedMul=2.3;
     axTarget=pickAnchor(px);
     setPhase("scurry");
     omega+=(px<ax?1:-1)*.5;
   }
   btn.addEventListener("click",function(){
+    noteInteraction();
     if(phase==="drop")return;
     /* tap-drop stays in the lane: falls to just above the pill, bounces,
        then climbs back — never onto the headline */
@@ -1803,12 +1826,15 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
   });
   window.addEventListener("pointermove",function(e){
     if(e.pointerType==="touch")return;
+    noteInteraction();
     pointer={x:e.clientX,y:e.clientY,t:performance.now()};
   },{passive:true});
   window.addEventListener("pointerdown",function(e){
+    if(e.target!==btn&&!btn.contains(e.target))noteInteraction();
     if(e.pointerType!=="touch"||e.target===btn||btn.contains(e.target))return;
     pointer={x:e.clientX,y:e.clientY,t:performance.now(),touch:true};
   },{passive:true});
+  window.addEventListener("wheel",noteInteraction,{passive:true});
   var raf=null,lastTs=0,heroVisible=true;
   function tick(ts){
     raf=requestAnimationFrame(tick);
@@ -1867,6 +1893,33 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
           setPhase("swing",rand(1.4,2.0));}
       }
     }
+    /* Idle wave (animation 14). The countdown runs while the spider
+       goes about its loop, but a wave only starts in the swing sway —
+       never while fleeing, dropping, or traversing — and the sway is
+       held a little longer so the wave can finish and settle before
+       the climb. Because this lives in the tick, hero off-screen or
+       tab hidden freezes both countdown and wave mid-pose. */
+    if(waveT>=0){
+      waveT+=dt*waveSpeed;
+      var wp=waveT/waveDur;
+      if(wp>=1){
+        waveT=-1;waveAngle=0;waveEnv=0;
+        waveLeg=waveLeg===4?0:4;
+        waveIn=rand(6,8);
+      }else{
+        /* lift, wag a few times, lower: smoothstep envelope in/out,
+           oscillation around a raised base angle. Sign flips per side
+           so the foot rises away from the body either way. */
+        waveEnv=sstep(0,.2,wp)*(1-sstep(.8,1,wp));
+        waveAngle=-legs[waveLeg].s*waveEnv*(18+9.5*Math.sin((wp-.12)*Math.PI*2*2.6));
+      }
+    }else if(phase!=="drop"&&phase!=="scurry"&&phase!=="introdrop"){
+      waveIn-=dt;
+      if(waveIn<=0&&phase==="swing"){
+        waveT=0;waveSpeed=1;waveAngle=0;waveEnv=0;
+        phaseDur=Math.max(phaseDur,phaseT+waveDur+.45);
+      }
+    }
     activity+=(actTarget-activity)*Math.min(1,dt*5);
     wiggle+=dt*(5+activity*15);
     var pos=place();
@@ -1884,10 +1937,14 @@ if(!reduced&&window.matchMedia("(pointer:fine)").matches){
   function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
   new IntersectionObserver(function(es){
     heroVisible=es[0].isIntersecting;
-    if(heroVisible)start();else stop();
+    /* back on screen: a wave that came due while away waits a beat
+       instead of firing the instant the hero returns */
+    if(heroVisible){if(waveT<0)waveIn=Math.max(waveIn,1.8);start();}
+    else stop();
   },{threshold:0}).observe(hero);
   document.addEventListener("visibilitychange",function(){
-    if(document.hidden)stop();else start();
+    if(document.hidden)stop();
+    else{if(waveT<0)waveIn=Math.max(waveIn,1.8);start();}
   });
   window.addEventListener("resize",function(){
     measure();ax=clamp(ax,Math.max(48,W*.14),Math.min(W-48,W*.86));
