@@ -24,7 +24,7 @@
 <style>
 :root{--bg:#FAFAFA;--ink:#0A0A0A;--muted:#5C5C5C;--faint:#8A8A8A;--red:#E03126;--green:#1F9D55;--panel:rgba(255,255,255,.74);--hair:rgba(10,10,10,.10);--sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 ::selection{background:var(--ink);color:#fff}
@@ -41,7 +41,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,250,25
 .nav{max-width:1240px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .wordmark{font-size:21px;font-weight:800;letter-spacing:-.04em;padding:10px 0}
 .nav-links{display:flex;gap:34px}
-.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);padding:10px 0}
+.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);padding:14px 4px}
 .nav-links a:hover{color:var(--red)}
 .x-pill{font-family:var(--mono);font-size:12px;border:1px solid rgba(10,10,10,.22);border-radius:999px;padding:9px 17px;background:rgba(255,255,255,.7);transition:.16s}
 .x-pill:hover{border-color:var(--ink);background:var(--ink);color:#fff}
@@ -203,7 +203,7 @@ html{scroll-padding-top:114px}
 .nav{padding:8px 20px 0;height:auto;flex-wrap:wrap;gap:0 16px}
 .wordmark{padding:8px 0}.x-pill{padding:8px 15px;margin-left:auto}
 .nav-links{order:3;flex:0 0 100%;gap:6px;justify-content:space-between;border-top:1px solid var(--hair)}
-.nav-links a{font-size:11.5px;letter-spacing:0;padding:0 2px;min-height:42px;display:flex;align-items:center}
+.nav-links a{font-size:11.5px;letter-spacing:0;padding:0 4px;min-height:48px;display:flex;align-items:center}
 .dots{right:6px}.dots a{width:18px;height:18px}
 #companion{width:270px;height:270px}.corner-web{width:340px;height:340px}
 section{padding:88px 0 16px}.hero{padding:136px 0 48px}h1.name{font-size:82px}
@@ -764,6 +764,48 @@ body.past-hero #companion,body.past-hero .silk-progress{opacity:1}
 @keyframes arrowNudge{from{transform:translate(0,0)}to{transform:translate(3px,3px)}}
 @media(max-width:720px){.contact{padding-bottom:252px}.talk-arrow{--arrow-len:155;width:126px;height:82px}.talk-arrow-head{width:27px;height:27px}.talk-arrow-label{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.talk-arrow-curve path{stroke-dashoffset:0!important}.talk-arrow-head,.talk-arrow-dot,.talk-arrow-label{opacity:1!important}}
+
+/* ---- tablet / desktop-mode (721-1080px) ----
+   This range used to fall between the phone rules and the full desktop
+   layout: the 430px companion spider dwarfed the screen, stats/focus/
+   brands stayed in cramped multi-columns, the profile plate stretched
+   full-width, and the dot/silk rail sat on top of the copy. It now gets
+   its own in-between layout. Video-card animation was hover-only, so on
+   touch tablets it never played; script marks the card in view
+   (.is-live) and the same zoom + play pulse runs for it. */
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+a.vcard.is-live .poster img{transform:scale(1.05);transition-duration:2.4s}
+a.vcard.is-live .poster img.nudge{transform:translateY(9%) scale(1.05)}
+a.vcard.is-live .v-play{background:var(--red);color:#fff;animation:playPulse 1.6s ease-in-out infinite}
+a.vcard.is-live .v-play::after{animation:playRing 1.6s ease-out infinite}}
+@media(min-width:721px) and (max-width:1080px){
+.wrap{padding:0 28px}
+.nav{padding:0 24px;gap:18px}.nav-links{gap:22px}
+section{padding:96px 0 24px}
+#companion{width:300px;height:300px}
+.corner-web{width:380px;height:380px}
+.dots{right:10px}.silk-progress{right:20.5px}
+.hero{padding-top:170px}
+.video-rail .vcard{flex-basis:min(560px,78%)}
+.ccard{flex-basis:min(520px,78%)}
+.talk-drop{left:calc(50% + 212px)}
+.contact{padding-top:130px}}
+@media(min-width:721px) and (max-width:900px){
+.prose{padding:38px 34px}
+.plate{min-height:0}.plate .pfp{height:320px;flex:none}
+.focus{padding:8px 30px}.focus ol{grid-template-columns:1fr}
+.focus li:nth-last-child(-n+2){border-bottom:1px solid var(--hair)}
+.focus li:last-child{border-bottom:0}
+.numbers{grid-template-columns:1fr 1fr}
+.stat{padding:34px 26px}.stat:nth-child(3){border-left:0}
+.stat:nth-child(n+3){border-top:1px solid var(--hair)}
+.philo{padding:14px 34px 30px}.deliv{grid-template-columns:1fr}
+.deliv li:nth-child(2){border-top:1px solid var(--hair)}
+.current{padding:8px 34px}.current ul{grid-template-columns:1fr}
+.current li:nth-child(3){border-bottom:1px solid var(--hair)}
+.current li:last-child{border-bottom:0}
+a.trow.real{grid-template-columns:44px 168px 1fr auto}}
+@media(prefers-reduced-motion:reduce){a.vcard.is-live .v-play,a.vcard.is-live .v-play::after{animation:none}}
 </style>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro");</script>
 </head>
@@ -2332,6 +2374,57 @@ if(!reduced){
     if(e.key==="Escape"&&!menu.hidden&&!closing){setOpen(false);btn.focus();}
   });
 })();
+
+/* In-page nav (top nav, dots, wordmark, see-work, back-to-top): drive
+   the scroll from script instead of relying on native smooth anchor
+   scrolling. On phones the native version stalls or gives up over the
+   long haul to articles/threads/connect (nearer sections worked, far
+   ones looked dead), so this animates in a capped ~650ms, lands
+   exactly under the fixed header, and cancels the moment the user
+   touches/wheels/keys. Hash is updated without a native jump. */
+(function(){
+  var raf=null;
+  function cancel(){if(raf){cancelAnimationFrame(raf);raf=null;document.documentElement.style.scrollBehavior="";}}
+  ["touchstart","wheel","keydown"].forEach(function(ev){
+    window.addEventListener(ev,cancel,{passive:true});});
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+    var id=a.getAttribute("href").slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el)return;
+    e.preventDefault();
+    var pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    var maxY=document.documentElement.scrollHeight-window.innerHeight;
+    var dest=Math.max(0,Math.min(maxY,
+      el.getBoundingClientRect().top+window.scrollY-pad));
+    if(history.pushState)history.pushState(null,"","#"+id);
+    cancel();
+    var startY=window.scrollY,dist=dest-startY;
+    if(reduced||Math.abs(dist)<4){window.scrollTo(0,dest);return;}
+    var dur=Math.min(650,Math.max(280,Math.abs(dist)*.09)),t0=null;
+    /* CSS smooth behaviour would fight the per-frame scrollTo */
+    document.documentElement.style.scrollBehavior="auto";
+    function step(ts){
+      if(!t0)t0=ts;
+      var t=Math.min(1,(ts-t0)/dur),ease=1-Math.pow(1-t,3);
+      window.scrollTo(0,startY+dist*ease);
+      if(t<1){raf=requestAnimationFrame(step);}
+      else{raf=null;document.documentElement.style.scrollBehavior="";}
+    }
+    raf=requestAnimationFrame(step);
+  });
+})();
+/* Video cards on touch screens: no hover, so mark the card actually in
+   view .is-live and let CSS run the poster zoom + play pulse for it.
+   Intersection accounts for the rail clipping, so only the visible
+   card animates. */
+if(!reduced&&window.matchMedia("(hover:none)").matches){
+  var vIO=new IntersectionObserver(function(es){es.forEach(function(e){
+    e.target.classList.toggle("is-live",e.isIntersecting&&e.intersectionRatio>.55);
+  });},{threshold:[0,.55,.8]});
+  document.querySelectorAll(".vcard").forEach(function(c){vIO.observe(c);});
+}
 })();
 </script>
 </body>
