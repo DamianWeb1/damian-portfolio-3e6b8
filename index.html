@@ -272,7 +272,12 @@ a.vcard:hover .v-play{background:var(--red);color:#fff;transform:translate(-50%,
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;margin:0 -4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
 .rail::-webkit-scrollbar{display:none}
 .rail.dragging{cursor:grabbing;scroll-snap-type:none}
-.rail a{-webkit-user-drag:none}
+.rail a{-webkit-user-drag:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+/* Touch screens: no hover lift. The lift shifting a card under the
+   finger between touchstart and touchend can make mobile Safari drop
+   the tap instead of following the link. */
+@media(hover:none){
+a.acard:hover,a.vcard:hover,a.ccard:hover{transform:none}}
 .rail:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:24px}
 /* Articles: landscape 16:10 cards. The number sits on a cover panel down
    the left, title and one-liner stay compact on the right. */
@@ -1602,8 +1607,15 @@ document.querySelectorAll(".pile").forEach(function(pile){
   window.addEventListener("scroll",kick,{passive:true});
   window.addEventListener("resize",kick);
 })();
-/* Sideways rails (videos + articles + threads): arrows, drag, progress.
-   Swipe is native overflow scrolling with scroll-snap; drag is mouse-only. */
+/* Sideways rails (carousels + videos + articles + threads): arrows,
+   drag, progress. Swipe is native overflow scrolling with scroll-snap;
+   drag is mouse-only. A clean tap/click on a card must always open its
+   link: the drag flag only suppresses the click that ends that same
+   drag (it used to stay set after releasing a drag outside the rail,
+   swallowing the next genuine click), and if the browser eats the
+   click after a swipe/snap settle, a fallback opens the card that was
+   tapped. The fallback is cancelled the moment a real click arrives,
+   so a normal tap still opens exactly one tab, natively. */
 function setupRail(ids){
   var rail=document.getElementById(ids[0]);if(!rail)return;
   var fill=document.getElementById(ids[1]),count=document.getElementById(ids[2]),
@@ -1623,17 +1635,40 @@ function setupRail(ids){
   window.addEventListener("resize",sync);sync();
   if(prev)prev.addEventListener("click",function(){rail.scrollBy({left:-step(),behavior:reduced?"auto":"smooth"});});
   if(next)next.addEventListener("click",function(){rail.scrollBy({left:step(),behavior:reduced?"auto":"smooth"});});
-  var down=false,startX=0,startL=0,moved=false;
+  var down=false,startX=0,startL=0,moved=false,dragEndAt=0,
+      tap=null,fallbackTimer=null;
   rail.addEventListener("pointerdown",function(e){
+    moved=false;
+    var card=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    tap=(card&&rail.contains(card)&&(e.button===0||e.button===undefined)&&
+         !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)
+      ?{card:card,x:e.clientX,y:e.clientY,t:Date.now()}:null;
     if(e.pointerType!=="mouse")return;
-    down=true;moved=false;startX=e.clientX;startL=rail.scrollLeft;});
+    down=true;startX=e.clientX;startL=rail.scrollLeft;});
   window.addEventListener("pointermove",function(e){
     if(!down)return;var dx=e.clientX-startX;
     if(Math.abs(dx)>5){moved=true;rail.classList.add("dragging");}
     if(moved)rail.scrollLeft=startL-dx;},{passive:true});
-  window.addEventListener("pointerup",function(){
-    down=false;rail.classList.remove("dragging");});
-  rail.addEventListener("click",function(e){if(moved){e.preventDefault();moved=false;}},true);
+  window.addEventListener("pointerup",function(e){
+    down=false;rail.classList.remove("dragging");
+    if(moved)dragEndAt=Date.now();
+    if(!tap)return;
+    var t=tap;tap=null;
+    if(moved||Date.now()-t.t>600)return;
+    if(Math.abs(e.clientX-t.x)>10||Math.abs(e.clientY-t.y)>10)return;
+    var upCard=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    if(upCard!==t.card)return;
+    clearTimeout(fallbackTimer);
+    fallbackTimer=setTimeout(function(){
+      fallbackTimer=null;
+      window.open(t.card.href,"_blank","noopener");
+    },400);});
+  window.addEventListener("pointercancel",function(){
+    tap=null;down=false;rail.classList.remove("dragging");});
+  rail.addEventListener("click",function(e){
+    if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;}
+    if(moved&&Date.now()-dragEndAt<400)e.preventDefault();
+    moved=false;},true);
   rail.addEventListener("dragstart",function(e){e.preventDefault();});
 }
 setupRail(["carouselRail","carouselFill","carouselCount","carouselPrev","carouselNext"]);
