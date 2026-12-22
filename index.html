@@ -121,12 +121,7 @@ h2{margin:0 0 38px;font-size:clamp(38px,5.2vw,60px);line-height:.98;letter-spaci
 @keyframes pulse{0%{transform:scale(.45);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
 h1.name{margin:0;font-size:clamp(76px,13.5vw,176px);line-height:.86;letter-spacing:-.065em;font-weight:800;transform-origin:0 100%}
 @keyframes rise{from{transform:translateY(24px)}to{transform:none}}
-.intro{margin-top:34px;max-width:560px;padding:26px 30px;border-radius:20px}
-.intro p{margin:0;font-size:18.5px;line-height:1.6;color:#333;font-weight:500;letter-spacing:-.01em}
-.intro strong{color:var(--ink);font-weight:800}
-.intro a{font-weight:800;border-bottom:1.5px solid rgba(10,10,10,.25)}
-.intro a:hover{color:var(--red);border-color:var(--red)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
 .scroll-cue{margin-top:52px;font-family:var(--mono);font-size:11px;letter-spacing:.4em;color:var(--faint);display:flex;align-items:center;gap:16px}
 .scroll-cue::after{content:"";width:1px;height:38px;background:linear-gradient(var(--ink),transparent)}
 .about-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:stretch}
@@ -210,7 +205,6 @@ html{scroll-padding-top:114px}
 .dots{right:6px}.dots a{width:18px;height:18px}
 #companion{width:270px;height:270px}.corner-web{width:340px;height:340px}
 section{padding:88px 0 16px}.hero{padding:136px 0 48px}h1.name{font-size:82px}
-.intro{padding:22px}.intro p{font-size:17px}
 .prose{padding:32px 26px}.plate{min-height:440px}.focus{padding:8px 26px}.focus ol{grid-template-columns:1fr}
 .focus li:nth-last-child(-n+2){border-bottom:1px solid var(--hair)}.focus li:last-child{border-bottom:0}
 .numbers{grid-template-columns:1fr 1fr}.stat{padding:30px 22px}.stat:nth-child(3){border-left:0}
@@ -675,7 +669,7 @@ a.vcard:hover .poster img.nudge,a.vcard:focus-visible .poster img.nudge,a.vcard:
 /* 9. Load intro: armed by a head script (html.intro) only when motion is
    allowed, so no-JS and reduced-motion get the settled hero. The existing
    hero spider does the drop (script phase), "damian." letters land one by
-   one, then status / rotator / intro panel rise. Script removes html.intro
+   one, then status / rotator / hero-after rise. Script removes html.intro
    at ~1.65s or instantly on scroll/tap/key. Transform/opacity only. */
 h1.name .name-ltr{display:inline-block;letter-spacing:0;margin-right:-.065em}
 h1.name .name-ltr:last-child{margin-right:0}
@@ -692,15 +686,16 @@ html.intro .hero-spider,html.intro .hero-thread,html.intro .hero-anchor{opacity:
 .hero.spider-live .hero-anchor{opacity:.55;transition:opacity .18s ease-out}
 /* 10. Rotating hero word: its own headline line under "damian.", fixed
    height, left-aligned at line end so word width changes shift nothing.
-   Script flips ai breakdowns / carousels / clips every ~2.4s, pausing
+   Script flips growth strategist / brand partner / ai breakdowns /
+   carousels / clips every ~2.4s, pausing
    off-screen or tab-hidden; reduced motion keeps the first word static. */
 /* headline copy is click-through so the wandering spider stays tappable
    even when it swings behind the letters */
 h1.name,.rotator,.status,.scroll-cue{pointer-events:none}
 .rotator{margin:14px 0 0;height:1.08em;font-size:clamp(32px,4.8vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.045em;perspective:600px}
-.rot-word{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity}
+.rot-word{display:inline-block;white-space:nowrap;transform-origin:50% 100%;will-change:transform,opacity}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-@media(max-width:720px){.rotator{margin-top:10px;font-size:33px}}
+@media(max-width:720px){.rotator{margin-top:10px;font-size:min(33px,8.6vw)}}
 /* 11. Stats sparkline end-dot pulse ring (line draw + count-up sync is
    script-scrubbed; this ring expands softly once the draw completes). */
 #sparkPulse{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -899,9 +894,8 @@ a.trow.real{grid-template-columns:44px 168px 1fr auto}}
     </div>
     <span class="status"><span class="gdot"></span>open for ai &amp; crypto brand partnerships</span>
     <h1 class="name" aria-label="damian."><span aria-hidden="true"><span class="name-ltr" style="--i:0">d</span><span class="name-ltr" style="--i:1">a</span><span class="name-ltr" style="--i:2">m</span><span class="name-ltr" style="--i:3">i</span><span class="name-ltr" style="--i:4">a</span><span class="name-ltr" style="--i:5">n</span><span class="name-ltr" style="--i:6"><i class="p">.</i></span></span></h1>
-    <p class="rotator"><span class="sr-only">ai breakdowns, carousels and clips.</span><span class="rot-word" id="rotWord" aria-hidden="true">ai breakdowns<i class="p">.</i></span></p>
+    <p class="rotator"><span class="sr-only">growth strategist, brand partner, ai breakdowns, carousels and clips.</span><span class="rot-word" id="rotWord" aria-hidden="true">growth strategist<i class="p">.</i></span></p>
     <div class="hero-after">
-      <div class="intro panel"><p><strong>ai x crypto content &amp; clips.</strong> i&rsquo;m Damian (<a href="https://x.com/damianweb" target="_blank" rel="noopener">@damianweb</a>), i turn complex AI tools, model drops, and product launches into posts, carousels, and clips that actually get bookmarked.</p></div>
       <div class="hero-cta">
         <a class="btn btn-black" href="https://x.com/damianweb" target="_blank" rel="noopener">work with me &nbsp;&#8594;</a>
         <a class="btn btn-ghost" href="#carousels">see work</a>
@@ -1397,7 +1391,7 @@ var introSkipCbs=[];
 (function(){
   var el=document.getElementById("rotWord");
   if(!el||reduced||!el.animate)return;
-  var words=["ai breakdowns","carousels","clips"],idx=0,visible=true,flipping=false;
+  var words=["growth strategist","brand partner","ai breakdowns","carousels","clips"],idx=0,visible=true,flipping=false;
   new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.2}).observe(el);
   function flip(){
     if(flipping||!visible||document.hidden)return;
