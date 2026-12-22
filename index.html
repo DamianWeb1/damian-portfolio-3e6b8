@@ -716,17 +716,17 @@ body.past-hero #companion,body.past-hero .silk-progress{opacity:1}
 .hero-spider{width:68px;height:68px}
 .corner-web{opacity:.36}
 .corner-web.bl{opacity:.24}}
-/* ---- ending arrow: a short hand-drawn curve pointing into the fixed
-   "wanna talk?" pill. Script measures the pill's actual rect on every
-   scroll/resize frame and sets the arrow's left/top so its bottom-right
-   corner (the tip) sits exactly on the pill's top edge, 62% across it —
-   no guessed right/bottom offsets to drift with browser chrome or the
-   bottom-padding inset. The box is deliberately small (164x104 desktop,
-   126x82 mobile) so the curve lives in the empty lane just above the
-   pill, and script only shows it once the ending paragraph has scrolled
-   clear above the "tap that" label, so it can never cross the headline
-   or copy. Draws in on entry, nudges gently toward the pill, fades out
-   when the ending leaves or the menu opens (.is-dimmed). Curve stretches
+/* ---- ending arrow: a short hand-drawn curve at the horizontal middle
+   of the ending section, in the empty lane below the paragraph, curving
+   down-right in the direction of the fixed "wanna talk?" pill but not
+   close to it. Script measures the section and paragraph rects on every
+   scroll/resize frame and sets the arrow's left/top from them — no
+   guessed offsets to drift with browser chrome or the bottom-padding
+   inset. The box is deliberately small (164x104 desktop, 126x82 mobile)
+   with the "tap that" label beside its start, and script only shows it
+   once it has scrolled into view below the copy, so it can never cross
+   the headline or paragraph. Draws in on entry, nudges gently down-right,
+   fades out when the ending leaves or the menu opens (.is-dimmed). Curve stretches
    (non-scaling stroke); arrowhead is a fixed-size overlay at the tip so
    it never distorts. (--arrow-len is the dash length in screen px —
    non-scaling-stroke puts the dash pattern in screen space too, so it
@@ -809,8 +809,9 @@ body.past-hero #companion,body.past-hero .silk-progress{opacity:1}
     <span class="face"><img src="data:image/jpeg;base64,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" alt="" width="150" height="150"></span>
     wanna talk?<span class="chev" aria-hidden="true">&#9650;</span></button>
 </div>
-<!-- Ending arrow: fixed, tip measured onto the pill above; script shows it
-     only while the connect ending is in view. Starts hidden/inert. -->
+<!-- Ending arrow: fixed, centered in the lane below the ending paragraph
+     and pointing down-right toward the pill; script shows it only while
+     the connect ending is in view. Starts hidden/inert. -->
 <button class="talk-arrow" id="talkArrow" type="button" tabindex="-1" aria-hidden="true" aria-haspopup="true" aria-controls="talkMenu" aria-label="Tap that — open the wanna talk contact options">
   <span class="talk-arrow-inner" aria-hidden="true">
     <span class="talk-arrow-label">tap that</span>
@@ -2144,35 +2145,39 @@ if(!reduced){
   var arrow=document.getElementById("talkArrow"),contact=document.getElementById("contact");
   var sub=contact?contact.querySelector(".sub"):null;
   var closing=false,closeTimer=null,arrowOn=false;
-  /* Ending arrow placement: measure the pill's actual rect and set the
-     arrow's left/top directly from it, so the tip (the box's bottom-right
-     corner) lands exactly on the pill's top edge, 62% across it. Direct
-     left/top from the rect — not right/bottom offsets derived from the
-     document size — so browser chrome showing/hiding or the shell's
-     bottom-padding inset can never drift the tip off the pill. Re-run on
-     every scroll/resize frame while the ending is around. */
+  /* Ending arrow placement: the short curve sits at the horizontal middle
+     of the ending section, in the empty lane below the paragraph, curving
+     down-right in the pill's direction but nowhere near it. Left centers
+     the whole composition (label beside the start dot plus the box) on the
+     section's center; top hangs a fixed gap below the paragraph's actual
+     bottom edge, so it scrolls with the copy and can never cross the
+     headline or paragraph. Direct left/top from measured rects — not
+     offsets derived from the document size — so browser chrome
+     showing/hiding or the shell's bottom-padding inset can never drift
+     it. Re-run on every scroll/resize frame while the ending is around. */
   function placeArrow(){
-    if(!arrow)return null;
-    var r=btn.getBoundingClientRect();
-    var tipX=r.left+r.width*0.62,tipY=r.top+1;
-    arrow.style.left=(tipX-arrow.offsetWidth)+"px";
-    arrow.style.top=(tipY-arrow.offsetHeight)+"px";
-    return tipY;
+    if(!arrow||!contact)return null;
+    var r=contact.getBoundingClientRect();
+    var label=arrow.querySelector(".talk-arrow-label");
+    var labelW=label?label.offsetWidth+13:0;
+    var centerX=r.left+r.width/2;
+    var gap=window.innerWidth<=720?34:44;
+    var top=(sub?sub.getBoundingClientRect().bottom:r.bottom)+gap;
+    arrow.style.left=(centerX-(labelW+arrow.offsetWidth)/2+labelW)+"px";
+    arrow.style.top=top+"px";
+    return top;
   }
-  /* Shown only while the connect ending is in view AND the paragraph has
-     scrolled clear above the arrow's label (label top sits 5px below the
-     box top): the short curve then starts below the copy, in empty space,
-     and can never cross the headline or paragraph at any scroll position.
-     Small hysteresis on the clearance so it does not flicker/re-draw at
-     the threshold; it still hides before the copy reaches the label.
+  /* Shown only while the connect ending is in view AND the arrow itself
+     has scrolled into the viewport, so the draw-in plays where it can be
+     seen; scrolling away either way fades it back out. Small hysteresis
+     on the entry line so it does not flicker/re-draw at the threshold.
      Toggling .is-on retriggers the CSS draw-in on entry, fades on exit. */
   function updateArrow(){
     if(!arrow||!contact)return;
-    var tipY=placeArrow();
+    var arrowTop=placeArrow();
     var r=contact.getBoundingClientRect(),vh=window.innerHeight;
-    var labelTop=tipY-arrow.offsetHeight+5;
-    var clear=!sub||sub.getBoundingClientRect().bottom<labelTop-(arrowOn?2:12);
-    var on=r.top<vh*0.78&&r.bottom>vh*0.22&&clear;
+    var inView=arrowTop<vh*(arrowOn?0.94:0.86)&&arrowTop+arrow.offsetHeight>60;
+    var on=r.top<vh*0.78&&r.bottom>vh*0.22&&inView;
     if(on===arrowOn)return;
     arrowOn=on;
     arrow.classList.toggle("is-on",on);
