@@ -189,7 +189,6 @@ h1.name{margin:0;font-size:clamp(76px,13.5vw,176px);line-height:.86;letter-spaci
 .contact .label::after{content:"";width:34px;height:1.5px;background:var(--red)}
 .contact h2{font-size:clamp(72px,12vw,160px);letter-spacing:-.065em;line-height:.88;margin:0}
 .contact .sub{margin:30px auto 0;font-size:18px;color:var(--muted);font-weight:500;max-width:520px;line-height:1.6}
-.contact-mail{margin-top:30px}
 footer{border-top:1px solid var(--hair);position:relative;z-index:2;background:rgba(250,250,250,.7);backdrop-filter:blur(12px)}
 .foot{max-width:1240px;margin:0 auto;padding:28px 32px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--faint)}
 .foot b{color:var(--ink)}.foot a:hover{color:var(--red)}
@@ -736,7 +735,7 @@ body.past-hero #companion,body.past-hero .silk-progress{opacity:1}
    non-scaling-stroke puts the dash pattern in screen space too, so it
    is sized per breakpoint to cover the curve.) Tapping the arrow opens
    the same contact menu as the pill. */
-.contact{padding-bottom:310px}
+.contact{padding-bottom:226px}
 .talk-arrow{position:fixed;left:0;top:0;z-index:59;display:block;width:164px;height:104px;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:24px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
 .talk-arrow.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .3s ease,visibility 0s}
 .talk-arrow.is-on.is-dimmed{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
@@ -761,7 +760,7 @@ body.past-hero #companion,body.past-hero .silk-progress{opacity:1}
 @keyframes arrowHeadIn{0%{opacity:0;transform:translate(-7px,-7px) scale(.6)}100%{opacity:1;transform:none}}
 .talk-arrow.is-on .talk-arrow-inner{animation:arrowNudge 1.7s ease-in-out 1.4s infinite alternate}
 @keyframes arrowNudge{from{transform:translate(0,0)}to{transform:translate(3px,3px)}}
-@media(max-width:720px){.contact{padding-bottom:252px}.talk-arrow{--arrow-len:155;width:126px;height:82px}.talk-arrow-head{width:27px;height:27px}.talk-arrow-label{font-size:11.5px}}
+@media(max-width:720px){.contact{padding-bottom:168px}.talk-arrow{--arrow-len:155;width:126px;height:82px}.talk-arrow-head{width:27px;height:27px}.talk-arrow-label{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.talk-arrow-curve path{stroke-dashoffset:0!important}.talk-arrow-head,.talk-arrow-dot,.talk-arrow-label{opacity:1!important}}
 
 /* ---- tablet / desktop-mode (721-1080px) ----
@@ -1349,7 +1348,6 @@ a.trow.real{grid-template-columns:44px 168px 1fr auto}}
     <p class="label">connect</p>
     <h2 aria-label="let&rsquo;s talk."><span aria-hidden="true"><span class="ltr" style="--i:0">l</span><span class="ltr" style="--i:1">e</span><span class="ltr" style="--i:2">t</span><span class="ltr" style="--i:3">’</span><span class="ltr" style="--i:4">s</span><span class="ltr" style="--i:5">&nbsp;</span><span class="ltr" style="--i:6">t</span><span class="ltr" style="--i:7">a</span><span class="ltr" style="--i:8">l</span><span class="ltr" style="--i:9">k</span><span class="ltr ltr-red" style="--i:10">.</span></span></h2>
     <p class="sub">got an ai or crypto product or campaign? fastest way to reach me is via email or x dms.</p>
-    <a class="btn btn-black contact-mail" href="mailto:work@damianweb.cv">work@damianweb.cv &nbsp;&#8594;</a>
   </div>
 </main>
 
